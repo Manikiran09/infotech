@@ -1,0 +1,255 @@
+:root {
+  --bg: #f5f5f8;
+  --text: #111217;
+  --muted: #24242f;
+  --primary: #3f51c9;
+  --card-border: #d4dbf5;
+  --card-bg: #f1f2f8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.compliance-page {
+  min-height: 100vh;
+  padding: 48px clamp(20px, 5vw, 64px);
+}
+
+.compliance-section {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2rem, 3.6vw, 3.3rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.title span {
+  color: var(--primary);
+}
+
+.intro-text {
+  margin: 0;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.8;
+  color: #1d1e27;
+}
+
+.illustration-card {
+  margin-top: 40px;
+  height: 470px;
+  border-radius: 18px;
+  background: #ececf3;
+  border-left: 10px solid #2a73d7;
+  position: relative;
+  overflow: hidden;
+}
+
+.chart-line {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  top: 52%;
+  border-top: 2px solid #90a2f5;
+}
+
+.chart-circle {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  border: 2px solid #4660de;
+  position: absolute;
+  left: 32px;
+  top: 56px;
+}
+
+.chart-circle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(#2471d7 0 72deg, transparent 72deg 360deg);
+  border-radius: 50%;
+}
+
+.chart-bars {
+  position: absolute;
+  left: 132px;
+  bottom: 68px;
+  display: flex;
+  gap: 26px;
+  align-items: flex-end;
+}
+
+.chart-bars span {
+  width: 58px;
+  border-radius: 4px 4px 0 0;
+  background: #2b79dc;
+}
+
+.chart-bars span:nth-child(1) {
+  height: 130px;
+  background: #4043b7;
+}
+
+.chart-bars span:nth-child(2) {
+  height: 120px;
+}
+
+.chart-bars span:nth-child(3) {
+  height: 102px;
+  background: #4043b7;
+}
+
+.person {
+  position: absolute;
+  right: 22px;
+  bottom: 0;
+  width: 150px;
+  height: 210px;
+  border-radius: 80px 80px 0 0;
+  background: linear-gradient(180deg, #3f70f0, #2a59cb);
+  box-shadow: 40px 18px 0 0 #9d9d9d;
+}
+
+.feature-list {
+  margin-top: 54px;
+  display: grid;
+  gap: 24px;
+}
+
+.feature-card {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 20px;
+  align-items: start;
+  border: 1.5px solid var(--card-border);
+  background: var(--card-bg);
+  border-radius: 10px;
+  padding: 22px 26px;
+}
+
+.icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  color: #4058cb;
+}
+
+.feature-card h2 {
+  margin: 0;
+  font-size: clamp(1.3rem, 1.9vw, 2rem);
+  line-height: 1.25;
+}
+
+.feature-card p {
+  margin: 10px 0 0;
+  font-size: clamp(1.05rem, 1.35vw, 1.85rem);
+  line-height: 1.6;
+  color: #21222d;
+}
+
+@media (max-width: 1100px) {
+  .compliance-section {
+    grid-template-columns: 1fr;
+  }
+
+  .illustration-card {
+    max-width: 700px;
+  }
+
+  .right-column {
+    max-width: 900px;
+  }
+}
+
+@media (max-width: 768px) {
+  .compliance-page {
+    padding: 28px 16px;
+  }
+
+  .title {
+    font-size: clamp(1.8rem, 8vw, 2.4rem);
+  }
+
+  .intro-text {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .illustration-card {
+    height: 330px;
+    margin-top: 24px;
+  }
+
+  .chart-circle {
+    width: 64px;
+    height: 64px;
+    left: 22px;
+    top: 34px;
+  }
+
+  .chart-bars {
+    left: 92px;
+    bottom: 48px;
+    gap: 14px;
+  }
+
+  .chart-bars span {
+    width: 38px;
+  }
+
+  .chart-bars span:nth-child(1) {
+    height: 92px;
+  }
+
+  .chart-bars span:nth-child(2) {
+    height: 82px;
+  }
+
+  .chart-bars span:nth-child(3) {
+    height: 72px;
+  }
+
+  .person {
+    width: 108px;
+    height: 150px;
+    box-shadow: 24px 10px 0 0 #9d9d9d;
+  }
+
+  .feature-list {
+    margin-top: 28px;
+    gap: 14px;
+  }
+
+  .feature-card {
+    grid-template-columns: 34px 1fr;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .feature-card h2 {
+    font-size: 1.25rem;
+  }
+
+  .feature-card p {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+}
